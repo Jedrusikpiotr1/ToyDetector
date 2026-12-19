@@ -9,7 +9,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(TD_BUILD_TESTS "Build unit tests" ON)
 
 # --- biblioteka ---
-add_library(toydetector src/version.cpp)
+add_library(toydetector
+  src/version.cpp
+  src/detector.cpp
+  src/generator.cpp)
 target_include_directories(toydetector PUBLIC include)
 target_compile_options(toydetector PRIVATE -Wall -Wextra -Wpedantic)
 
@@ -27,7 +30,12 @@ if(TD_BUILD_TESTS)
   FetchContent_MakeAvailable(Catch2)
 
   enable_testing()
-  add_executable(td_tests tests/test_version.cpp)
+  add_executable(td_tests
+    tests/test_version.cpp
+    tests/test_vec3.cpp
+    tests/test_particle.cpp
+    tests/test_detector.cpp
+    tests/test_generator.cpp)
   target_link_libraries(td_tests PRIVATE toydetector Catch2::Catch2WithMain)
 
   include(CTest)
